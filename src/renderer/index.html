@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:;"
+    />
+    <title>MX Keys Backlight</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="status" id="statusCard">
+      <div class="status-main">
+        <span class="status-dot" id="statusDot"></span>
+        <div>
+          <h1 id="statusPeriod">Starting…</h1>
+          <p id="statusAction">Reading sun times…</p>
+        </div>
+      </div>
+      <dl class="status-grid">
+        <div><dt>Sunrise</dt><dd id="statusSunrise">--:--</dd></div>
+        <div><dt>Sunset</dt><dd id="statusSunset">--:--</dd></div>
+        <div><dt>Source</dt><dd id="statusSource">—</dd></div>
+        <div><dt>Keyboard</dt><dd id="statusDevice">—</dd></div>
+      </dl>
+    </header>
+
+    <div class="actions">
+      <button id="btnRecheck" class="primary">Re-check now</button>
+      <button id="btnAuto">Automatic now</button>
+      <button id="btnOff">Turn off now</button>
+      <button id="btnManual">Manual now</button>
+      <label class="toggle">
+        <input type="checkbox" id="toggleEnabled" />
+        <span>Scheduling active</span>
+      </label>
+    </div>
+
+    <main>
+      <section>
+        <h2>Location</h2>
+        <p class="hint">Used to work out sunrise and sunset. Coordinates in decimal degrees.</p>
+        <div class="grid">
+          <label>
+            Latitude
+            <input type="number" id="latitude" step="0.0001" min="-90" max="90" />
+          </label>
+          <label>
+            Longitude
+            <input type="number" id="longitude" step="0.0001" min="-180" max="180" />
+          </label>
+          <label>
+            Time zone (IANA)
+            <input type="text" id="timeZone" placeholder="Europe/Istanbul" spellcheck="false" />
+          </label>
+          <label>
+            Label
+            <input type="text" id="locationLabel" placeholder="Istanbul" />
+          </label>
+        </div>
+        <div class="row">
+          <button id="btnLocate">Detect from my IP</button>
+          <span class="hint" id="locateHint"></span>
+        </div>
+      </section>
+
+      <section>
+        <h2>Sun times</h2>
+        <div class="grid">
+          <label>
+            Where from
+            <select id="sunSource">
+              <option value="auto">Internet, fall back to local (recommended)</option>
+              <option value="online">Internet preferred</option>
+              <option value="local">Local computation only (offline)</option>
+            </select>
+          </label>
+          <label>
+            Check every
+            <select id="intervalMinutes">
+              <option value="1">1 minute</option>
+              <option value="5">5 minutes</option>
+              <option value="10">10 minutes</option>
+              <option value="15">15 minutes</option>
+              <option value="30">30 minutes</option>
+            </select>
+          </label>
+        </div>
+        <p class="hint">
+          Fetched once a day from sunrise-sunset.org, with open-meteo.com as a backup, then cached.
+          Without a network it computes the times locally, so it also works offline.
+        </p>
+      </section>
+
+      <section>
+        <h2>Behaviour</h2>
+        <div class="grid">
+          <label>
+            At night
+            <select id="nightMode">
+              <option value="auto">Automatic — proximity sensor</option>
+              <option value="manual">Always on at a fixed level</option>
+            </select>
+          </label>
+          <label class="level" id="nightLevelWrap">
+            Night level: <output id="nightLevelOut">60%</output>
+            <input type="range" id="nightLevel" min="0" max="100" step="5" />
+          </label>
+          <label>
+            During the day
+            <select id="dayMode">
+              <option value="off">Off</option>
+              <option value="auto">Automatic — proximity sensor</option>
+              <option value="manual">Fixed level</option>
+            </select>
+          </label>
+          <label class="level" id="dayLevelWrap">
+            Day level: <output id="dayLevelOut">20%</output>
+            <input type="range" id="dayLevel" min="0" max="100" step="5" />
+          </label>
+        </div>
+      </section>
+
+      <section>
+        <h2>Startup</h2>
+        <label class="toggle">
+          <input type="checkbox" id="autoStart" />
+          <span>Start with Windows</span>
+        </label>
+        <label class="toggle">
+          <input type="checkbox" id="startMinimised" />
+          <span>Start minimised to the tray</span>
+        </label>
+        <p class="hint" id="autoStartHint"></p>
+      </section>
+
+      <section>
+        <h2>Diagnostics</h2>
+        <div class="row">
+          <button id="btnInspect">Scan the keyboard</button>
+          <button id="btnOpenConfig" class="link">Show settings file</button>
+        </div>
+        <pre id="inspectOut" class="output" hidden></pre>
+      </section>
+
+      <section>
+        <h2>Activity</h2>
+        <pre id="logOut" class="output log"></pre>
+      </section>
+
+      <section id="about">
+        <h2>About</h2>
+        <div class="about-head">
+          <img src="../../assets/icon.png" alt="" width="48" height="48" />
+          <div>
+            <p class="about-title"><span id="aboutName">MX Keys Backlight</span> <span id="aboutVersion" class="hint"></span></p>
+            <p class="hint" id="aboutDescription"></p>
+          </div>
+        </div>
+        <dl class="about-grid">
+          <div><dt>Developer</dt><dd id="aboutAuthor">—</dd></div>
+          <div><dt>Licence</dt><dd id="aboutLicense">—</dd></div>
+          <div><dt>Runtime</dt><dd id="aboutRuntime">—</dd></div>
+        </dl>
+        <div class="row">
+          <button id="btnRepo" hidden>View on GitHub</button>
+          <button id="btnIssues" class="link" hidden>Report an issue</button>
+          <span class="hint" id="repoHint"></span>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span id="versions"></span>
+      <span class="spacer"></span>
+      <button id="btnHide" class="link">Close to tray</button>
+      <button id="btnQuit" class="link danger">Quit</button>
+    </footer>
+
+    <script src="renderer.js"></script>
+  </body>
+</html>

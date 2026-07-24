@@ -1,0 +1,55 @@
+{
+  "name": "mxkeys-backlight",
+  "productName": "MX Keys Backlight",
+  "version": "1.0.0",
+  "description": "Sunlight-aware backlight scheduler for the Logitech MX Keys S",
+  "main": "src/main/main.js",
+  "author": "logihelper",
+  "license": "MIT",
+  "private": true,
+  "homepage": "https://github.com/outsideadministrator/logihelper",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/outsideadministrator/logihelper"
+  },
+  "bugs": {
+    "url": "https://github.com/outsideadministrator/logihelper/issues"
+  },
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test \"test/*.test.js\"",
+    "scan": "node tools/scan.js",
+    "dist": "electron-builder --win"
+  },
+  "dependencies": {
+    "node-hid": "^3.2.0"
+  },
+  "devDependencies": {
+    "electron": "^40.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "dev.logihelper.mxkeys-backlight",
+    "productName": "MX Keys Backlight",
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json",
+      "!**/*.map"
+    ],
+    "win": {
+      "icon": "assets/icon.png",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "perMachine": false
+    }
+  }
+}
